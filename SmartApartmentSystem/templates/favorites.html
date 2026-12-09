@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Saved apartments</h1><div class="row g-3">{% for a in apartments %}<div class="col-md-6"><div class="card card-body"><h5>{{ a.title }}</h5><p>{{ a.city }} · ₹{{ '{:,}'.format(a.rent) }}</p><a href="/apartment/{{ a.id }}">View details</a></div></div>{% else %}<p>No saved apartments yet.</p>{% endfor %}</div>{% endblock %}

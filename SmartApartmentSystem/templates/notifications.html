@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><div><h1>Notifications</h1><p class="text-muted">Rent reminders, agreement alerts, prices and matching apartments.</p></div>{% if unread_count %}<form method="post" action="/notifications/read-all"><button class="btn btn-outline-primary" type="submit">Mark all read</button></form>{% endif %}</div>
+<div class="notification-list">{% for notification in notifications %}<div class="notification-item {% if not notification.is_read %}unread{% endif %}"><div class="d-flex justify-content-between gap-2"><div><span class="badge notification-type {{ notification.type }}">{{ notification.type|title }}</span><h5 class="mt-2">{{ notification.title }}</h5><p class="mb-1">{{ notification.message }}</p><small class="text-muted">{{ notification.created_at.strftime('%d %b %Y, %H:%M') }}</small></div>{% if not notification.is_read %}<form method="post" action="/notifications/{{ notification.id }}/read"><button class="btn btn-sm btn-outline-secondary" type="submit">Mark read</button></form>{% endif %}</div></div>{% else %}<div class="card card-body"><p class="text-muted mb-0">No notifications yet.</p></div>{% endfor %}</div>
+<a class="btn btn-primary mt-3" href="/reminders">Manage reminders and preferences</a>
+{% endblock %}

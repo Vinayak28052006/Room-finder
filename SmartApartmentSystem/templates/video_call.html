@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><div><h1>Apartment video visit</h1><p class="text-muted">Approved visit for {{ visit.apartment.title }} on {{ visit.requested_date }}.</p></div><a class="btn btn-outline-secondary" href="/dashboard">Leave call</a></div>
+<div class="video-frame"><iframe allow="camera; microphone; fullscreen; display-capture" allowfullscreen src="https://meet.jit.si/{{ room_name|urlencode }}#config.prejoinPageEnabled=true&config.disableDeepLinking=true"></iframe></div>
+<p class="small text-muted mt-2">External Jitsi Meet room. Do not share sensitive information or documents during the call.</p>
+{% endblock %}

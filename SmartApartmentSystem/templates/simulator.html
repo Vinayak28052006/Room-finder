@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>What-if decision simulator</h1>
+<p class="text-muted">Change the assumptions and immediately see how apartment rankings respond.</p>
+<div class="simulator-grid">
+  <div class="form-card simulator-controls">
+    <form method="get">
+      <label class="form-label">Monthly budget (all costs)</label>
+      <input class="form-control mb-3" name="budget" type="number" min="0" value="{{ budget }}">
+      <label class="form-label">Maximum commute (minutes)</label>
+      <input class="form-control mb-3" name="commute" type="number" min="0" value="{{ commute_limit }}">
+      <label class="form-label">Minimum bedrooms</label>
+      <input class="form-control mb-3" name="bedrooms" type="number" min="1" value="{{ beds }}">
+      <label class="form-label">Required facilities</label>
+      <input class="form-control mb-3" name="facilities" value="{{ facilities }}" placeholder="Wi-Fi, Parking">
+      <label class="form-label">Electricity/month</label>
+      <input class="form-control mb-2" name="electricity" type="number" min="0" value="{{ electricity }}">
+      <label class="form-label">Water/month</label>
+      <input class="form-control mb-2" name="water" type="number" min="0" value="{{ water }}">
+      <label class="form-label">Internet/month</label>
+      <input class="form-control mb-2" name="internet" type="number" min="0" value="{{ internet }}">
+      <label class="form-label">Transport/month</label>
+      <input class="form-control mb-2" name="transport" type="number" min="0" value="{{ transport }}">
+      <label class="form-label">Other expenses/month</label>
+      <input class="form-control mb-3" name="other" type="number" min="0" value="{{ other }}">
+      <button class="btn btn-primary w-100" type="submit">Recalculate</button>
+    </form>
+  </div>
+  <div>
+    {% for a,score,monthly in ranked %}
+      <div class="card mb-3"><div class="card-body d-flex justify-content-between gap-3 flex-wrap">
+        <div><span class="badge text-bg-success">{{ score }}% match</span><h4 class="mt-2">{{ a.title }}</h4><p class="mb-0 text-muted">{{ a.bedrooms }} BHK · {{ a.commute_minutes }} min commute</p></div>
+        <div class="text-end"><h4>₹{{ '{:,}'.format(monthly) }}</h4><p class="text-muted mb-2">estimated monthly cost</p><a class="btn btn-outline-primary btn-sm" href="/apartment/{{ a.id }}">View details</a></div>
+      </div></div>
+    {% else %}<p>No available apartments to compare.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

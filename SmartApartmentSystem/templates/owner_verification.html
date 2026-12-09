@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card wide">
+  <h1>Owner verification</h1>
+  <p class="text-muted">Submit an identity or ownership document for admin review. The document is protected and visible only to you and administrators.</p>
+  {% if verification %}<div class="answer mb-3"><b>Current status: {{ verification.status }}</b>{% if verification.rejection_reason %}<p class="text-danger mb-0 mt-2">{{ verification.rejection_reason }}</p>{% endif %}</div>{% endif %}
+  <form method="post" enctype="multipart/form-data">
+    <label class="form-label">Document type</label>
+    <select class="form-select mb-3" name="document_type"><option>Identity proof</option><option>Property ownership document</option><option>Rental authorization</option></select>
+    <label class="form-label">Verification document</label>
+    <input class="form-control mb-3" type="file" name="document" accept=".pdf,.png,.jpg,.jpeg" required>
+    <small class="text-muted d-block mb-3">PDF, PNG, JPG or JPEG. Maximum 5 MB.</small>
+    <button class="btn btn-primary w-100" type="submit">Submit for review</button>
+  </form>
+</div>
+{% endblock %}

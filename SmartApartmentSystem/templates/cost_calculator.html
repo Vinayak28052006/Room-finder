@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Monthly living cost calculator</h1>
+<p class="text-muted">Estimate the full monthly cost of a selected apartment.</p>
+<div class="simulator-grid">
+  <div class="form-card simulator-controls">
+    <form method="get">
+      <label class="form-label">Apartment</label>
+      <select class="form-select mb-3" name="apartment_id" required><option value="">Choose an apartment</option>{% for item in apartments %}<option value="{{ item.id }}" {% if apartment and apartment.id==item.id %}selected{% endif %}>{{ item.title }} - ₹{{ '{:,}'.format(item.rent) }}/mo</option>{% endfor %}</select>
+      <label class="form-label">Electricity/month</label><input class="form-control mb-2" name="electricity" type="number" min="0" value="{{ values.electricity }}">
+      <label class="form-label">Water/month</label><input class="form-control mb-2" name="water" type="number" min="0" value="{{ values.water }}">
+      <label class="form-label">Internet/month</label><input class="form-control mb-2" name="internet" type="number" min="0" value="{{ values.internet }}">
+      <label class="form-label">Transport/month</label><input class="form-control mb-2" name="transport" type="number" min="0" value="{{ values.transport }}">
+      <label class="form-label">Other expenses/month</label><input class="form-control mb-3" name="other" type="number" min="0" value="{{ values.other }}">
+      <button class="btn btn-primary w-100" type="submit">Calculate</button>
+    </form>
+  </div>
+  <div>
+    {% if apartment and breakdown %}
+      <div class="card card-body mb-3"><span class="text-muted">Estimated total for</span><h3>{{ apartment.title }}</h3><h2>₹{{ '{:,}'.format(total) }} <small class="fs-6 text-muted">/ month</small></h2></div>
+      <div class="table-responsive"><table class="table table-bordered"><thead><tr><th>Cost</th><th>Monthly amount</th></tr></thead><tbody>{% for label,amount in breakdown.items() %}<tr><td>{{ label }}</td><td>₹{{ '{:,}'.format(amount) }}</td></tr>{% endfor %}<tr><th>Total</th><th>₹{{ '{:,}'.format(total) }}</th></tr></tbody></table></div>
+      <div class="answer"><b>Deposit not included</b><p class="mb-0">The one-time deposit is ₹{{ '{:,}'.format(apartment.deposit) }}. The total above is the recurring monthly living cost.</p></div>
+    {% else %}<div class="card card-body"><p class="text-muted mb-0">Choose an apartment and enter monthly expenses to see a full cost breakdown.</p></div>{% endif %}
+  </div>
+</div>
+{% endblock %}
